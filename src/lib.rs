@@ -1,6 +1,11 @@
 pub fn add(left: u64, right: u64) -> u64 {
-    let unused_var = 42;
     left + right
+}
+
+pub fn problematic_code() -> String {
+    let s = String::from("hello");
+    let len = s.len();
+    s.clone() + &s // Inefficient: cloning before borrowing
 }
 
 #[cfg(test)]
